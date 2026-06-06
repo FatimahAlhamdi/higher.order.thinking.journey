@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة الفكر العليا · التربية الإسلامية · الصف الثاني عشر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald-900:#053b2c; --emerald-800:#0a4a37; --emerald-700:#0f5e44;
+  --emerald-600:#137a57; --emerald-500:#1a9e6f; --emerald-400:#34c690;
+  --gold-700:#9a7212; --gold-600:#b8901a; --gold-500:#d4af37; --gold-400:#e6c869; --gold-300:#f3e2a8;
+  --cream:#f8f4ea; --cream-2:#f2ebd9; --paper:#fffdf7; --ink:#23201a; --ink-soft:#5b554a;
+  --ruby:#9b2c2c; --ruby-soft:#c0533f;
+  --shadow-soft:0 4px 24px rgba(10,74,55,.08); --shadow-card:0 12px 40px rgba(10,74,55,.12);
+  --shadow-gold:0 8px 30px rgba(184,144,26,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif; color:var(--ink);
+  background:var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(212,175,55,.06), transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(26,158,111,.06), transparent 42%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230a4a37' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 12l18 18-18 18-18-18z'/%3E%3C/g%3E%3C/svg%3E");
+  min-height:100vh; line-height:1.85;
+}
+/* ===== Layout ===== */
+.app{display:grid; grid-template-columns:330px 1fr; min-height:100vh}
+/* ===== Sidebar ===== */
+.sidebar{
+  background:linear-gradient(165deg,var(--emerald-900),var(--emerald-700) 60%,var(--emerald-800));
+  color:#f6f2e6; position:sticky; top:0; height:100vh; overflow-y:auto;
+  border-left:1px solid rgba(212,175,55,.25);
+  box-shadow:-2px 0 30px rgba(0,0,0,.15);
+}
+.sidebar::-webkit-scrollbar{width:7px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(212,175,55,.4); border-radius:9px}
+.brand{padding:30px 26px 22px; text-align:center; border-bottom:1px solid rgba(212,175,55,.2); position:relative}
+.brand::after{content:""; position:absolute; bottom:-1px; right:26px; left:26px; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-500),transparent)}
+.brand .crest{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--gold-400),var(--gold-700));
+  display:grid;place-items:center;box-shadow:0 6px 18px rgba(212,175,55,.35);
+  font-size:26px}
+.brand h1{font-family:'Aref Ruqaa',serif; font-size:25px; color:var(--gold-300); letter-spacing:.5px; line-height:1.3}
+.brand p{font-size:12.5px; color:rgba(243,226,168,.75); margin-top:6px; font-weight:300}
+.brand .badge{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;
+  background:rgba(212,175,55,.15);color:var(--gold-300);padding:4px 12px;border-radius:20px;
+  border:1px solid rgba(212,175,55,.3)}
+/* progress ring */
+.progress-wrap{padding:20px 26px; text-align:center; border-bottom:1px solid rgba(212,175,55,.12)}
+.ring{position:relative;width:96px;height:96px;margin:0 auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:8}
+.ring .fg{fill:none;stroke:url(#goldGrad);stroke-width:8;stroke-linecap:round;
+  stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)}
+.ring .label{position:absolute;inset:0;display:grid;place-items:center;flex-direction:column}
+.ring .label b{font-size:24px;color:var(--gold-300);font-family:'Reem Kufi'}
+.ring .label span{font-size:10px;color:rgba(243,226,168,.7);display:block}
+.score-line{font-size:13px;color:rgba(243,226,168,.85);margin-top:4px}
+.score-line .pts{color:var(--gold-300);font-weight:700}
+/* nav list */
+.nav{padding:14px 14px 40px}
+.nav-unit{margin-bottom:6px}
+.nav-unit-title{font-size:11.5px;font-weight:700;color:var(--gold-400);
+  padding:12px 12px 7px;letter-spacing:.3px;display:flex;align-items:center;gap:7px}
+.nav-unit-title::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-500)}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;
+  cursor:pointer;font-size:13.5px;color:rgba(246,242,230,.82);transition:all .22s;margin-bottom:2px;
+  border:1px solid transparent;font-weight:400}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(-3px)}
+.nav-item.active{background:linear-gradient(90deg,rgba(212,175,55,.22),rgba(212,175,55,.06));
+  color:var(--gold-300);font-weight:700;border-color:rgba(212,175,55,.35);
+  box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.nav-num{width:26px;height:26px;flex-shrink:0;border-radius:8px;display:grid;place-items:center;
+  font-size:12px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  font-family:'Reem Kufi'}
+.nav-item.active .nav-num{background:var(--gold-500);color:var(--emerald-900);border-color:var(--gold-400)}
+.nav-item.done .nav-num{background:var(--emerald-500);color:#fff;border-color:var(--emerald-400)}
+.nav-item.wrong .nav-num{background:var(--ruby);color:#fff;border-color:var(--ruby-soft)}
+.nav-status{margin-right:auto;font-size:13px;opacity:.9}
+/* ===== Main ===== */
+.main{padding:0 0 60px; max-width:920px; margin:0 auto; width:100%}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+  background:rgba(248,244,234,.82);border-bottom:1px solid rgba(184,144,26,.18);
+  padding:16px 38px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .qnum{font-family:'Reem Kufi';font-size:15px;font-weight:700;color:var(--emerald-700);
+  background:#fff;border:1.5px solid var(--emerald-500);padding:5px 15px;border-radius:30px;
+  box-shadow:var(--shadow-soft)}
+.tag{font-size:11.5px;padding:5px 12px;border-radius:30px;font-weight:600}
+.tag.unit{background:rgba(184,144,26,.13);color:var(--gold-700);border:1px solid rgba(184,144,26,.25)}
+.tag.lesson{background:rgba(26,158,111,.12);color:var(--emerald-700);border:1px solid rgba(26,158,111,.22)}
+.tag.outcome{background:rgba(35,32,26,.05);color:var(--ink-soft);border:1px solid rgba(35,32,26,.1)}
+.content{padding:30px 38px 0}
+.fade{animation:fadeUp .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+/* scenario / case study */
+.scenario{background:linear-gradient(135deg,var(--paper),var(--cream-2));
+  border:1px solid rgba(184,144,26,.22);border-radius:20px;padding:24px 26px;margin-bottom:22px;
+  position:relative;box-shadow:var(--shadow-soft);overflow:hidden}
+.scenario::before{content:"";position:absolute;top:0;right:0;width:6px;height:100%;
+  background:linear-gradient(var(--gold-500),var(--emerald-500))}
+.scenario .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  color:var(--gold-700);margin-bottom:11px;letter-spacing:.3px;text-transform:none}
+.scenario .kicker i{font-style:normal}
+.scenario p{font-size:16.5px;color:var(--ink);line-height:1.95;font-weight:400}
+.verse{margin:18px 0 4px;background:linear-gradient(135deg,var(--emerald-800),var(--emerald-600));
+  color:var(--gold-300);border-radius:16px;padding:20px 24px;text-align:center;
+  font-family:'Amiri',serif;font-size:21px;line-height:2.1;position:relative;
+  box-shadow:var(--shadow-card);border:1px solid rgba(212,175,55,.3)}
+.verse::before,.verse::after{font-family:'Aref Ruqaa';color:rgba(212,175,55,.5);font-size:30px;position:absolute}
+.verse::before{content:"﴿";top:8px;right:14px}
+.verse::after{content:"﴾";bottom:0px;left:14px}
+.verse.plain{font-family:'Tajawal';font-size:16px;font-weight:500;color:var(--gold-300)}
+.verse.plain::before,.verse.plain::after{content:none}
+/* question */
+.question{font-size:20px;font-weight:700;color:var(--emerald-800);margin:26px 0 18px;
+  line-height:1.7;display:flex;gap:11px;align-items:flex-start}
+.question .qmark{flex-shrink:0;width:32px;height:32px;background:var(--emerald-700);color:var(--gold-300);
+  border-radius:10px;display:grid;place-items:center;font-size:18px;margin-top:2px}
+/* options */
+.options{display:flex;flex-direction:column;gap:13px;margin-bottom:10px}
+.option{display:flex;align-items:center;gap:15px;padding:17px 20px;border-radius:15px;
+  background:var(--paper);border:1.8px solid rgba(35,32,26,.1);cursor:pointer;
+  transition:all .25s cubic-bezier(.2,.7,.2,1);font-size:16px;font-weight:500;position:relative;
+  box-shadow:0 2px 8px rgba(10,74,55,.04)}
+.option:hover:not(.locked){border-color:var(--gold-500);transform:translateX(-4px);
+  box-shadow:var(--shadow-gold);background:#fff}
+.option .opt-letter{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-weight:700;font-size:16px;background:var(--cream-2);color:var(--emerald-700);
+  border:1.5px solid rgba(184,144,26,.25);font-family:'Reem Kufi';transition:all .25s}
+.option:hover:not(.locked) .opt-letter{background:var(--gold-500);color:#fff}
+.option .opt-text{flex:1;font-family:'Amiri',serif;font-size:18.5px;line-height:1.7}
+.option.locked{cursor:default}
+.option.correct{background:linear-gradient(135deg,#e7f7ef,#d4f0e2);border-color:var(--emerald-500);
+  box-shadow:0 8px 28px rgba(26,158,111,.28);transform:none}
+.option.correct .opt-letter{background:var(--emerald-500);color:#fff;border-color:var(--emerald-400)}
+.option.correct::after{content:"✓ الإجابة الصحيحة";position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-size:12px;font-weight:800;color:var(--emerald-600);background:rgba(255,255,255,.7);padding:3px 10px;border-radius:20px;font-family:'Tajawal'}
+.option.chosen-wrong{background:linear-gradient(135deg,#fbecea,#f7ddd8);border-color:var(--ruby-soft);
+  box-shadow:0 6px 22px rgba(155,44,44,.18)}
+.option.chosen-wrong .opt-letter{background:var(--ruby);color:#fff;border-color:var(--ruby-soft)}
+.option.chosen-wrong::after{content:"✗ اختيارك";position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-size:12px;font-weight:800;color:var(--ruby);background:rgba(255,255,255,.7);padding:3px 10px;border-radius:20px;font-family:'Tajawal'}
+.option.dim{opacity:.5}
+/* feedback blocks */
+.feedback{margin-top:26px;display:none;flex-direction:column;gap:18px}
+.feedback.show{display:flex}
+.fbox{border-radius:18px;padding:20px 24px;position:relative;box-shadow:var(--shadow-soft)}
+.fbox h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:9px;font-family:'Reem Kufi'}
+.fbox h3 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+.fbox p{font-size:15.5px;line-height:1.95}
+/* distractor analysis */
+.fbox.distractor{background:linear-gradient(135deg,#fbecea,#fdf4f2);border:1px solid rgba(192,83,63,.3)}
+.fbox.distractor h3{color:var(--ruby)} .fbox.distractor h3 .ic{background:var(--ruby);color:#fff}
+.fbox.distractor p{color:#6e3a32}
+/* explanation */
+.fbox.explain{background:linear-gradient(135deg,#eaf6f0,#f3fbf7);border:1px solid rgba(26,158,111,.3)}
+.fbox.explain h3{color:var(--emerald-700)} .fbox.explain h3 .ic{background:var(--emerald-600);color:var(--gold-300)}
+.fbox.explain p{color:#1f4034}
+/* achiever corner */
+.fbox.achiever{background:linear-gradient(140deg,#fdf6e3,#faedcb 60%,#f7e6b8);
+  border:1.5px solid var(--gold-500);box-shadow:var(--shadow-gold);overflow:hidden}
+.fbox.achiever::before{content:"";position:absolute;top:-30px;left:-30px;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(212,175,55,.3),transparent 70%);border-radius:50%}
+.fbox.achiever h3{color:var(--gold-700);font-size:16px}
+.fbox.achiever h3 .ic{background:linear-gradient(135deg,var(--gold-400),var(--gold-700));color:#fff;
+  box-shadow:0 3px 10px rgba(184,144,26,.4)}
+.fbox.achiever p{color:#5c4711;font-weight:500}
+/* feedback (spiritual) */
+.fbox.spirit{background:linear-gradient(135deg,var(--emerald-800),var(--emerald-600));
+  border:1px solid rgba(212,175,55,.3)}
+.fbox.spirit h3{color:var(--gold-300)} .fbox.spirit h3 .ic{background:rgba(212,175,55,.2);color:var(--gold-300)}
+.fbox.spirit p{color:#eaf6ee;font-style:italic;font-family:'Amiri';font-size:17px}
+/* nav buttons */
+.navbtns{display:flex;justify-content:space-between;gap:14px;margin-top:34px;padding-top:24px;
+  border-top:1px solid rgba(184,144,26,.18)}
+.btn{font-family:'Tajawal';font-size:15px;font-weight:700;padding:13px 28px;border-radius:13px;
+  cursor:pointer;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:9px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-prev{background:#fff;color:var(--emerald-700);border:1.5px solid var(--emerald-500)}
+.btn-prev:hover:not(:disabled){background:var(--emerald-700);color:#fff}
+.btn-next{background:linear-gradient(135deg,var(--gold-600),var(--gold-500));color:#fff;
+  box-shadow:var(--shadow-gold)}
+.btn-next:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(184,144,26,.4)}
+/* completion */
+.complete{text-align:center;padding:60px 30px;animation:fadeUp .6s}
+.complete .medal{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--gold-300),var(--gold-600));
+  display:grid;place-items:center;font-size:56px;box-shadow:0 14px 40px rgba(184,144,26,.4);
+  animation:pop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.complete h2{font-family:'Aref Ruqaa';font-size:34px;color:var(--emerald-800);margin-bottom:12px}
+.complete .big-score{font-family:'Reem Kufi';font-size:60px;color:var(--gold-600);font-weight:700;line-height:1}
+.complete .big-score small{font-size:24px;color:var(--ink-soft)}
+.complete p{font-size:17px;color:var(--ink-soft);margin:10px auto 28px;max-width:520px}
+.complete .stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.stat{background:var(--paper);border:1px solid rgba(184,144,26,.2);border-radius:16px;padding:18px 28px;box-shadow:var(--shadow-soft)}
+.stat b{display:block;font-family:'Reem Kufi';font-size:30px}
+.stat.ok b{color:var(--emerald-600)} .stat.no b{color:var(--ruby)} .stat.pct b{color:var(--gold-600)}
+.stat span{font-size:13px;color:var(--ink-soft)}
+.signoff{margin-top:30px;font-family:'Amiri';font-style:italic;color:var(--emerald-700);font-size:16px}
+/* mobile */
+.menu-toggle{display:none}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;right:0;top:0;width:300px;z-index:100;transform:translateX(100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .menu-toggle{display:grid;place-items:center;position:fixed;top:14px;right:14px;z-index:101;
+    width:46px;height:46px;border-radius:13px;background:var(--emerald-700);color:var(--gold-300);
+    border:none;font-size:20px;cursor:pointer;box-shadow:var(--shadow-card)}
+  .topbar{padding:16px 20px 16px 70px}
+  .content{padding:24px 20px 0}
+  .verse{font-size:18px} .question{font-size:18px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
+  .overlay.show{display:block}
+}
+</style>
+</head>
+<body>
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="crest">📖</div>
+      <h1>رحلة الفكر العُليا</h1>
+      <p>التربية الإسلامية · الصف الثاني عشر · جميع المسارات</p>
+      <span class="badge">تقويمٌ بمهارات التفكير العليا HOTS</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3e2a8"/><stop offset="1" stop-color="#b8901a"/>
+          </linearGradient></defs>
+          <circle class="bg" cx="48" cy="48" r="42"/>
+          <circle class="fg" id="ringFg" cx="48" cy="48" r="42"/>
+        </svg>
+        <div class="label"><div><b id="ringNum">0</b><span>من 30</span></div></div>
+      </div>
+      <div class="score-line">النقاط: <span class="pts" id="scorePts">0</span> / <span id="scoreMax">96</span></div>
+    </div>
+    <nav class="nav" id="navList"></nav>
+  </aside>
+  <main class="main">
+    <div id="quizView">
+      <div class="topbar" id="topbar"></div>
+      <div class="content" id="content"></div>
+    </div>
+  </main>
+</div>
+<script>
+
+// بيانات الأسئلة الثلاثين بعد تحويلها إلى مواقف عليا (HOTS Case Studies)
+const QUESTIONS = [
+  {
+    id: 1, unit: "الوحدة الخامسة: سورة النور", lesson: "الله نور السماوات والأرض", page: "ص 8",
+    outcome: "يفسر مفردات الآيات الكريمة",
+    scenario: "في حصة الأرصاد الجوية، عرض المعلّم مقطعاً يوضّح كيف تتجمّع السُّحب ببطءٍ ولُطف قبل نزول المطر، ثم سأل: أيُّ معنى للفظ القرآني (يُزْجِي) في قوله تعالى: ﴿أَلَمْ تَرَ أَنَّ اللَّهَ يُزْجِي سَحَابًا﴾ يطابق هذه الحركة البطيئة المنتظمة للسُّحب؟",
+    verse: "﴿أَلَمْ تَرَ أَنَّ اللَّهَ يُزْجِي سَحَابًا ثُمَّ يُؤَلِّفُ بَيْنَهُ ثُمَّ يَجْعَلُهُ رُكَامًا﴾ — النور: 43",
+    question: "ما الدلالة اللغوية الدقيقة للفظ (يُزْجِي) في هذا السياق؟",
+    options: ["يُفرّق ويُبدّد", "يَسوق ويَدفع برفق", "يُنزل بغزارة", "يَرفع عالياً"],
+    correct: 1,
+    distractors: {
+      0: "يبدو منطقياً لأن السحب قد تتفرّق فعلاً، لكنّ السياق يتحدّث عن (التأليف والتجميع) لا التفريق، فالمعنى عكس المطلوب تماماً.",
+      2: "الغزارة نتيجةٌ لاحقة لتجمّع السحاب لا معنى للفعل نفسه؛ فالإزجاء وصفٌ لحركة السَّوق الأولى لا لكمّية الماء النازل.",
+      3: "الرفع العالي يصف ارتفاع السحاب، أما (يُزجي) فيصف فعل السَّوق والدفع الأفقي اللطيف لا الارتفاع العمودي."
+    },
+    explanation: "الإزجاء هو السَّوق اللطيف والدفع المتأنّي للسحاب ليتجمّع وينزل منه المطر، وهو ما يطابق المشهد الطبيعي لتكوّن السُّحب الركامية.",
+    achiever: "تأمّل دقّة اللفظ القرآني: لم يقل (يَدفع) بشدّة ولا (يَطرد)، بل (يُزجي) وهي تحمل معنى الرفق والتدرّج. وهذا يكشف عن إعجازٍ علميٍّ سبق الأرصاد الجوية في وصف مرحلة (Cloud Convergence) أي تجميع السحب قبل تكاثفها — فاللفظ الواحد يختزل عملية فيزيائية كاملة.",
+    feedback: "تأمّل كيف يسوق الله الأرزاق برفقٍ وحكمة، فتوكّل عليه واطمئن."
+  },
+  {
+    id: 2, unit: "الوحدة الخامسة: سورة النور", lesson: "الله نور السماوات والأرض", page: "ص 8",
+    outcome: "يستخرج أحكام التجويد الواردة في الآيات الكريمة",
+    scenario: "أثناء فقرة القرآن الكريم في الإذاعة المدرسية الصباحية، توقّف الطالب عند قوله تعالى ﴿بَرَدٍ فَيُصِيبُ﴾، فسأله معلّم التلاوة عن العِلّة الصوتية لحكم التنوين عند ملاقاته حرف الفاء.",
+    verse: "﴿... فِيهَا مِن بَرَدٍ فَيُصِيبُ بِهِ مَن يَشَاءُ﴾ — النور: 43",
+    question: "ما حكم التنوين هنا، وما العلّة الصوتية وراءه؟",
+    options: ["إظهار حلقي", "إدغام بغنّة", "إخفاء حقيقي", "إقلاب"],
+    correct: 2,
+    distractors: {
+      0: "الإظهار يكون عند حروف الحلق (الهمزة، الهاء، العين، الحاء، الغين، الخاء)، والفاء ليست منها؛ فالعلّة الصوتية للإظهار غير متحقّقة هنا.",
+      1: "الإدغام بغنّة حروفه (ينمو)، والفاء خارجة عنها، فلا يصحّ إدغام التنوين فيها صوتياً.",
+      3: "الإقلاب لا يكون إلا عند حرف الباء حصراً، فيُقلب التنوين ميماً؛ ولا وجود للباء بعد التنوين هنا."
+    },
+    explanation: "جاء حرف الفاء بعد التنوين، والفاء من حروف الإخفاء الحقيقي، فتُخفى النون الساكنة (التنوين) مع بقاء الغُنّة، لأنّ مخرج الفاء ليس قريباً جداً (فيُدغم) ولا بعيداً جداً (فيُظهر).",
+    achiever: "حروف الإخفاء خمسة عشر حرفاً، وعلّة الإخفاء أنها (متوسّطة) في القرب من مخرج النون: ليست حلقية بعيدة فيُظهر، ولا من حروف (ينمو) القريبة فيُدغم. وهذا (الميزان الصوتي) هو سرّ تقسيم أحكام النون الساكنة — فالتجويد علمٌ صوتيٌّ مبنيٌّ على المخارج لا على الحفظ المجرّد.",
+    feedback: "تطبيق أحكام التجويد يزيّن التلاوة ويُعين على تدبّر المعاني."
+  },
+  {
+    id: 3, unit: "الوحدة الخامسة: سورة النور", lesson: "الله نور السماوات والأرض", page: "ص 8",
+    outcome: "يبيّن دلائل عظمة الله تعالى في خلقه",
+    scenario: "في معرض العلوم المدرسي، أعدّ فريقٌ لوحةً عن (دورة الماء في الطبيعة)، وأراد أن يستشهد بآيةٍ من سورة النور تصف بدقّة مراحل تكوّن السحاب ونزول المطر بقدرة الله.",
+    verse: "اختر الآية المناسبة للاستشهاد العلمي",
+    question: "أيّ الآيات أنسب للاستدلال على قدرة الله في تكوين السحاب ونزول الأمطار؟",
+    options: [
+      "﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾",
+      "﴿أَلَمْ تَرَ أَنَّ اللَّهَ يُزْجِي سَحَابًا ثُمَّ يُؤَلِّفُ بَيْنَهُ ثُمَّ يَجْعَلُهُ رُكَامًا﴾",
+      "﴿رِجَالٌ لَّا تُلْهِيهِمْ تِجَارَةٌ وَلَا بَيْعٌ﴾",
+      "﴿وَاللَّهُ خَلَقَ كُلَّ دَابَّةٍ مِّن مَّاءٍ﴾"
+    ],
+    correct: 1,
+    distractors: {
+      0: "آية النور تتحدّث عن (الهداية المعنوية) ونور الله في القلوب، لا عن الظاهرة الجوية؛ فالاستشهاد بها في لوحة دورة الماء استشهادٌ في غير موضعه.",
+      2: "هذه الآية تمدح المؤمنين الذين لا تشغلهم التجارة عن ذكر الله، ولا علاقة لها بتكوّن السحاب.",
+      3: "صحيحٌ أنها تربط الخلق بالماء، لكنها تتحدّث عن خلق الدوابّ من الماء عموماً، لا عن مراحل تكوّن السحاب ونزول المطر تحديداً."
+    },
+    explanation: "تصف الآية بدقّةٍ متتاليةً مراحل تكوّن السحب الركامية (السَّوق ← التأليف ← التراكم) ونزول الوَدْق (المطر) منها بقدرة الخالق.",
+    achiever: "لاحظ تسلسل الأفعال: (يُزجي) ثم (يؤلّف) ثم (يجعله ركاماً) — ترتيبٌ يطابق تماماً المراحل العلمية لتكوّن السحب الركامية (Cumulonimbus). فحُسن الاستشهاد العلمي لا يكون بأي آيةٍ فيها ذِكر الله، بل بالآية التي تتطابق دلالتها مع الظاهرة موضع البحث.",
+    feedback: "التفكّر في الظواهر الطبيعية يزيد إيمانك بخالق الكون ومدبّر أمره."
+  },
+  {
+    id: 4, unit: "الوحدة الخامسة: سورة النور", lesson: "الله نور السماوات والأرض", page: "ص 8",
+    outcome: "يوضّح دلالات الآيات الكريمة",
+    scenario: "صاحب متجرٍ يغلق محلّه وقت الصلاة ويذهب إلى المسجد رغم ازدحام الزبائن، فسأله شابٌّ: ألا يضرّك هذا بتجارتك؟ فأجاب مستشهداً بآيةٍ من سورة النور تمدح أمثاله.",
+    verse: "﴿رِجَالٌ لَّا تُلْهِيهِمْ تِجَارَةٌ وَلَا بَيْعٌ عَن ذِكْرِ اللَّهِ وَإِقَامِ الصَّلَاةِ وَإِيتَاءِ الزَّكَاةِ﴾ — النور: 37",
+    question: "ما الدلالة التي يقرّرها هذا الموقف من الآية؟",
+    options: [
+      "تحريم التجارة والبيع أوقات النهار",
+      "فضل عمارة المساجد وعدم الانشغال بمكاسب الدنيا عن طاعة الله",
+      "الاكتفاء بالصلاة وترك العمل",
+      "وجوب البيع في المساجد"
+    ],
+    correct: 1,
+    distractors: {
+      0: "الآية لا تحرّم التجارة، بل تمدح مَن لا تُلهيه عن الطاعة؛ والتاجر في الموقف يعمل ويتاجر لكنه يقدّم حقّ الله عند حضور وقته.",
+      2: "الآية تذمّ الانشغال (المُلهي) عن الطاعة لا العمل ذاته؛ والرجل لم يترك العمل بل وازن بينه وبين الصلاة، فترك العمل بالكلّية مخالفٌ لمقصد الآية.",
+      3: "البيع في المساجد منهيٌّ عنه شرعاً، والآية لا تأمر به البتّة؛ وهذا فهمٌ معكوس لمقصد عمارة المسجد بالعبادة."
+    },
+    explanation: "يمدح الله المؤمنين الذين لا تُلهيهم مغريات الدنيا وتجارتها عن أداء حقوق الله وإقامة ذكره، فالموازنة هي المقصد لا ترك أحد الطرفين.",
+    achiever: "دقّق في كلمة (تُلهيهم) لا (تشغلهم): اللهو هو الانشغال الذي يُنسي الواجب، فالآية لا تذمّ التجارة بل تذمّ أن تتحوّل إلى لهوٍ يُغفل القلب. وهذا أصلٌ في فقه الموازنات: المباح يصبح مذموماً حين يزاحم الواجب.",
+    feedback: "الموازنة بين متطلّبات الدنيا وحقوق الآخرة سبيل المؤمن نحو السعادة والنجاح."
+  },
+  {
+    id: 5, unit: "الوحدة الخامسة: سورة النور", lesson: "الطاعة والامتثال", page: "ص 18",
+    outcome: "يفسر مفردات الآيات الكريمة",
+    scenario: "في نقاشٍ صفّيٍّ عن صفات المؤمنين الصادقين، طُلب من الطلاب استخراج اللفظ القرآني الذي يدلّ على (الطاعة التامّة والانقياد) من آية المنافقين الذين يَرجعون للحق إذا كان لهم.",
+    verse: "﴿وَإِن يَكُن لَّهُمُ الْحَقُّ يَأْتُوا إِلَيْهِ مُذْعِنِينَ﴾ — النور: 49",
+    question: "أيّ لفظٍ يدلّ على معنى (طائعين ومنقادين)؟",
+    options: ["الْحَقُّ", "يَأْتُوا", "إِلَيْهِ", "مُذْعِنِينَ"],
+    correct: 3,
+    distractors: {
+      0: "(الحقّ) هو ما يأتون إليه (المقصد)، لا وصف حالهم؛ فهو متعلَّق المجيء لا معنى الانقياد.",
+      1: "(يأتوا) فعلُ الحركة والإتيان، وهو يدلّ على الفعل لا على الحالة النفسية من الطاعة والخضوع.",
+      2: "(إليه) حرف جرٍّ وضمير يدلّ على الجهة المقصودة، ولا يحمل معنى الانقياد إطلاقاً."
+    },
+    explanation: "الإذعان هو الانقياد والطاعة التامّة عن رضاً، و(مُذعنين) حالٌ تصف هيئة قلوبهم حين يكون الحقّ في صالحهم.",
+    achiever: "الآية فضحت ازدواجية المنافق: ينقاد (مُذعناً) حين يكون الحقّ له، ويُعرض حين يكون عليه. فاللفظ القرآني (مُذعنين) لم يُذكر مدحاً بل كشفاً لانتقائيتهم — وهنا تظهر بلاغة القرآن في توظيف لفظ الطاعة لذمّ مَن يطيع لمصلحته فقط.",
+    feedback: "الانقياد الصادق لأوامر الشريعة جوهر الإيمان وعلامة اليقين."
+  },
+  {
+    id: 6, unit: "الوحدة الخامسة: سورة النور", lesson: "الطاعة والامتثال", page: "ص 18",
+    outcome: "يوضّح دلالات الآيات الكريمة",
+    scenario: "قال أحد الطلاب: لماذا نقرأ القرآن وفيه ألفاظ صعبة؟ فأجابه زميله مستشهداً بقوله تعالى الذي يصف القرآن بأنه (آيات مُبيّنات) أي واضحة هادية.",
+    verse: "﴿لَّقَدْ أَنزَلْنَا آيَاتٍ مُّبَيِّنَاتٍ﴾ — النور: 46",
+    question: "ما الدلالة التي تقرّرها هذه الآية؟",
+    options: [
+      "تشريع الأحكام في التوراة",
+      "وضوح آيات القرآن وجلاؤها في هداية الناس للحق",
+      "إرسال المعجزات المادية فقط",
+      "وعيدٌ شديدٌ للمكذّبين"
+    ],
+    correct: 1,
+    distractors: {
+      0: "الآية تتحدّث عن القرآن المنزَّل على محمد ﷺ لا عن التوراة؛ فربطها بالتوراة خروجٌ عن سياق السورة.",
+      2: "(مُبيّنات) وصفٌ لوضوح الدلالة والبيان لا للمعجزات الحسّية؛ والقرآن معجزته بيانية لا مادية فقط.",
+      3: "ليس في الآية وعيدٌ، بل بشارةٌ بوضوح الهداية؛ فالسياق سياق إنعامٍ بالبيان لا تهديد."
+    },
+    explanation: "(آيات مُبيّنات) تعني آيات القرآن الواضحة الدلالة التي تُنير درب السالكين نحو الهداية وتكشف الحقّ.",
+    achiever: "صيغة (مُبيِّنات) باسم الفاعل تعني أنها (مُبيِّنة لغيرها) أي تكشف الحقّ وتُوضّحه للناس، لا مجرّد (مُبيَّنة) في ذاتها. فالقرآن ليس واضحاً فحسب، بل هو أداةُ إيضاحٍ لكلّ ما أُشكِل من أمور الدين والحياة — وهذا فرقٌ بلاغيٌّ دقيق.",
+    feedback: "اجعل القرآن ربيع قلبك، ففيه جلاء بصرك وبصيرتك."
+  },
+  {
+    id: 7, unit: "الوحدة الخامسة: سورة النور", lesson: "الطاعة والامتثال", page: "ص 18",
+    outcome: "يقارن بين موقف المنافق والمؤمن تجاه أوامر الله ورسوله",
+    scenario: "وافق زميلٌ على المشاركة في مشروع التطوّع المدرسي وأبدى حماسه أمام الجميع، لكنّه تخلّف يوم التنفيذ وتولّى عن المسؤولية. أردتَ أن تُحدّد الصفة التي ينبغي أن تتجنّبها من فهمك للآية.",
+    verse: "﴿وَيَقُولُونَ آمَنَّا بِاللَّهِ وَبِالرَّسُولِ وَأَطَعْنَا ثُمَّ يَتَوَلَّىٰ فَرِيقٌ مِّنْهُم مِّن بَعْدِ ذَٰلِكَ﴾ — النور: 47",
+    question: "ما صفة المنافق التي يكشفها هذا الموقف وينبغي تجنّبها؟",
+    options: [
+      "إظهار الطاعة بالقول ثم الإعراض والتولّي في الأفعال",
+      "الصدق في التعامل",
+      "السعي للصلح بين الخصوم",
+      "الالتزام بالعهود"
+    ],
+    correct: 0,
+    distractors: {
+      1: "الصدق صفةُ مدحٍ لا ذمّ، وهو نقيض ما في الموقف من تطابق القول والفعل؛ فلا يصحّ عدّه عيباً يُتجنّب.",
+      2: "السعي للصلح خُلقٌ حميد، ولا علاقة له بازدواجية المنافق الموصوفة في الآية.",
+      3: "الالتزام بالعهود صفةُ المؤمن الصادق، وهو ضدّ التولّي بعد الوعد؛ فعدّه عيباً قلبٌ للحقيقة."
+    },
+    explanation: "النفاق العملي هو إظهار الإيمان والطاعة باللسان ومخالفته بالأفعال عبر التولّي والإعراض عند التنفيذ.",
+    achiever: "ميّز بين (النفاق الاعتقادي) المُخرج من الملّة و(النفاق العملي) الذي حذّر منه النبي ﷺ في حديث (آية المنافق ثلاث). الموقف هنا نفاقٌ عملي: مطابقةٌ في القول ومخالفةٌ في الفعل — وهو خُلقٌ مذموم قد يقع فيه المسلم دون أن يخرج من دينه، فالحذر منه تزكيةٌ للسلوك.",
+    feedback: "احرص على تطابق ظاهرك مع باطنك، فالصدق طمأنينة ونجاة."
+  },
+  {
+    id: 8, unit: "التسامح", lesson: "التسامح مع المخالفين في العقيدة", page: "ص 26",
+    outcome: "يوضّح مفهوم التسامح وأهميته وضوابطه",
+    scenario: "في حوارٍ مجتمعيٍّ قال أحدهم: (التسامح يقتضي المرونة في التعامل وتقبّل الآخرين والتعاون معهم). طُلب منك استنتاج المفهوم الصحيح للتسامح من هذه العبارة.",
+    verse: "تأمّل العبارة واستنتج المفهوم الشرعي الصحيح",
+    question: "أيّ المعاني يمثّل مفهوم التسامح الصحيح؟",
+    options: [
+      "التنازل عن الثوابت العقدية لإرضاء الآخرين",
+      "اللين والتساهل الإيجابي وقبول المخالفين والتعايش معهم بسلام",
+      "الانعزال التام عن المجتمع",
+      "فرض الرأي بالقوة"
+    ],
+    correct: 1,
+    distractors: {
+      0: "هذا خلطٌ خطير: التسامح في (التعامل) لا في (التنازل عن العقيدة)؛ فالثوابت لا تُساوَم، والتسامح خُلقٌ في المعاملة لا تمييعٌ للدين.",
+      2: "الانعزال نقيض التسامح الذي يقوم على (التعايش والتعاون)؛ فمن اعتزل الناس لم يتسامح معهم بل قاطعهم.",
+      3: "فرض الرأي بالقوة هو الإكراه عينه، وهو ضدّ التسامح تماماً؛ فالتسامح يقوم على القبول والحوار لا القهر."
+    },
+    explanation: "التسامح خُلقٌ راقٍ يجمع بين الحفاظ على المبادئ وسعة الصدر في التعامل مع الناس والتعايش معهم بسلام.",
+    achiever: "ميّز بين (التسامح) و(التساهل المذموم): التسامح يكون في حقوق النفس والمعاملات، أما الثوابت العقدية فلا تسامح فيها بمعنى التنازل. القاعدة: (نتسامح في الوسائل والمعاملات، ونثبت على المقاصد والعقائد) — وهذا الضابط هو ما يحمي التسامح من أن ينقلب ذوباناً.",
+    feedback: "التسامح دليل قوّة وعلامة رقيّ، به تُبنى جسور المودّة."
+  },
+  {
+    id: 9, unit: "التسامح", lesson: "التسامح مع المخالفين في العقيدة", page: "ص 26",
+    outcome: "يوضّح أسباب الاختلاف بين أصحاب العقائد المختلفة",
+    scenario: "لاحظتَ شخصاً (يسعى للمحافظة على مصلحته الشخصية، ويعتدي على مصالح الآخرين، ولا يراعي القيم والأخلاق). طُلب منك استنباط السبب الجوهري للخلاف بين أصحاب العقائد من هذا الموقف.",
+    verse: "حلّل الموقف واستنبط السبب الجذري",
+    question: "ما السبب الجوهري للخلاف الذي يكشفه هذا السلوك؟",
+    options: [
+      "الحوار العقلاني المتبادل",
+      "اتّباع الهوى وتغليب المصالح الشخصية على القيم الفاضلة",
+      "التعاون في العمل التطوّعي",
+      "نشر ثقافة السلام"
+    ],
+    correct: 1,
+    distractors: {
+      0: "الحوار العقلاني سببٌ للوفاق لا للخلاف؛ فهو وسيلة حلٍّ لا مصدر نزاع، وعدّه سبباً للخلاف عكسٌ للحقيقة.",
+      2: "التعاون التطوّعي يُقرّب القلوب ويُذيب الخلاف، فهو دواءٌ لا داء.",
+      3: "نشر السلام نقيض إثارة النزاع تماماً؛ فلا يُتصوّر أن يكون سبباً للخلاف."
+    },
+    explanation: "تغليب المصالح الذاتية والأنانية واتّباع الهوى من أبرز أسباب تأجيج النزاعات وإفساد العلاقات الإنسانية.",
+    achiever: "الهوى أخطر من الجهل: الجاهل قد يتعلّم، أما متّبع الهوى فيرفض الحقّ وهو يعرفه لمصلحته. ولذلك قدّم القرآن ذمّ اتّباع الهوى ﴿وَلَا تَتَّبِعِ الْهَوَىٰ فَيُضِلَّكَ﴾ — فجذر أكثر الخلافات ليس عقلياً بل (إرادياً) نابعٌ من تقديم المصلحة على المبدأ.",
+    feedback: "التجرّد من الأنانية واحترام حقوق الآخرين أساس التعايش السلمي."
+  },
+  {
+    id: 10, unit: "التسامح", lesson: "التسامح مع المخالفين في العقيدة", page: "ص 26",
+    outcome: "يذكر مظاهر التسامح مع المخالفين في العقيدة",
+    scenario: "في ندوةٍ عن حرية المعتقد، أراد طالبٌ أن يُدلّل على أنّ الإسلام أصّل حرية الاختيار للمخالف في العقيدة، فبحث عن النصّ القرآني الأقوى في ذلك.",
+    verse: "اختر النصّ المؤصِّل لحرية الاعتقاد",
+    question: "أيّ نصٍّ يؤصّل حرية الاختيار للمخالف في العقيدة؟",
+    options: [
+      "﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾",
+      "﴿لَا إِكْرَاهَ فِي الدِّينِ ۖ قَد تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ﴾",
+      "﴿فَسَبِّحْ بِحَمْدِ رَبِّكَ﴾",
+      "﴿وَاللَّيْلِ إِذَا يَغْشَىٰ﴾"
+    ],
+    correct: 1,
+    distractors: {
+      0: "هذه الآية تقرّر بشرية الرسول ﷺ وأنه عرضةٌ للموت، ولا علاقة لها بحرية الاعتقاد.",
+      2: "آية تسبيحٍ وحمدٍ لله، موضوعها العبادة لا حرية الاختيار الديني.",
+      3: "قسَمٌ بالليل في سياقٍ آخر، لا صلة له بمسألة الإكراه في الدين."
+    },
+    explanation: "أرست الآية قاعدةً ذهبية في الإسلام: منع إكراه أيّ إنسانٍ على الدخول في الدين، لأنّ الإيمان قناعةٌ قلبية.",
+    achiever: "علّل القرآن النهي عن الإكراه بقوله ﴿قَد تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ﴾: أي ما دام الحقّ واضحاً بيّناً، فلا حاجة للإكراه؛ لأنّ الإكراه يُنتج منافقاً لا مؤمناً. فالحرية هنا ليست تنازلاً بل ثقةٌ بوضوح الحقّ وقدرته على الإقناع بذاته.",
+    feedback: "الدين قناعةٌ قلبية، واحترام حرية الآخرين من سماحة شريعتنا."
+  },
+  {
+    id: 11, unit: "التسامح", lesson: "التسامح مع المخالفين في العقيدة", page: "ص 26",
+    outcome: "يذكر مظاهر التسامح مع المخالفين في العقيدة",
+    scenario: "عرضت دولةٌ مجاورة مبادرة صلحٍ بعد فترة توتّر، فاحتار القائد: هل يقبل السلم أم يستمرّ في التأهّب؟ فاستشهد مستشارُه بقوله تعالى ليُبيّن المظهر الصحيح للتسامح.",
+    verse: "﴿وَإِن جَنَحُوا لِلسَّلْمِ فَاجْنَحْ لَهَا وَتَوَكَّلْ عَلَى اللَّهِ إِنَّهُ هُوَ السَّمِيعُ الْعَلِيمُ﴾ — الأنفال: 61",
+    question: "ما مظهر التسامح الذي تقرّره الآية في هذا الموقف؟",
+    options: [
+      "الجنوح للحرب والقتال الدائم",
+      "الميل إلى السلام والصلح وقبول التعايش السلمي متى أمكن",
+      "مقاطعة المخالفين تجارياً",
+      "إجبار المخالفين على ترك ديارهم"
+    ],
+    correct: 1,
+    distractors: {
+      0: "الآية تأمر بالجنوح (للسلم) لا للحرب؛ فهذا عكس نصّها الصريح تماماً.",
+      2: "المقاطعة التجارية ليست مظهر تسامح بل قطيعة، والآية تدعو للقبول والميل لا للقطع.",
+      3: "الإجبار على ترك الديار ظلمٌ صريح يناقض روح الآية الداعية للصلح والتعايش."
+    },
+    explanation: "يأمر الله نبيّه بقبول مبادرات السلام والصلح، مما يثبت أنّ الأصل في العلاقة مع الآخرين هو السِّلم.",
+    achiever: "دقّق في قوله ﴿وَتَوَكَّلْ عَلَى اللَّهِ﴾ بعد الأمر بالجنوح للسلم: القرآن يعالج المخاوف الأمنية من قبول الصلح (ربما يخدعون!) بالأمر بالتوكّل، لا بالتشكيك. فالسلام موقفٌ مبدئيٌّ شجاع لا ضعف، يُبنى على الثقة بالله مع الأخذ بالحيطة.",
+    feedback: "السلام غاية الإسلام، وكلّ خطوةٍ نحوه طاعةٌ للخالق."
+  },
+  {
+    id: 12, unit: "آداب الرؤى والأحلام", lesson: "آداب الإسلام في الرؤى والأحلام", page: "ص 38",
+    outcome: "يحدّد أنواع ما يراه النائم في نومه",
+    scenario: "استيقظ صديقك مرعوباً من حلمٍ مزعجٍ متكرّر، وصار قلقاً طوال يومه يظنّه نذير شؤم. أردتَ أن تُطمئنه مستعيناً بحديث النبي ﷺ في تصنيف الرؤى.",
+    verse: "«إِنَّ الرُّؤْيَا ثَلاثٌ: مِنْهَا أَهَاوِيلُ مِنَ الشَّيْطَانِ لِيَحْزُنَ بِهَا ابْنَ آدَمَ» — رواه ابن ماجه",
+    question: "ما نوع هذا الحلم المزعج وفق الحديث؟",
+    options: [
+      "الرؤيا الصادقة من الله",
+      "حديث النفس",
+      "أهاويل وأضغاث أحلام من الشيطان لإخافة الإنسان",
+      "أحلام اليقظة"
+    ],
+    correct: 2,
+    distractors: {
+      0: "الرؤيا الصادقة بشرى من الله تَسُرّ صاحبها، أما الحلم هنا فمزعجٌ مُحزن، فلا يكون من القسم الصادق.",
+      1: "حديث النفس هو ما يفكّر فيه الإنسان نهاراً فيراه ليلاً، وليس فيه ترويعٌ مقصودٌ كما في الموقف.",
+      3: "أحلام اليقظة تكون في حال الانتباه لا النوم، والموقف عن رؤيا منامٍ مفزعة."
+    },
+    explanation: "بيّن الحديث أنّ الكوابيس والمخاوف المزعجة في المنام من الشيطان ليُحزن المؤمن ويُقلقه.",
+    achiever: "السُّنّة علّمتنا (البروتوكول العملي) للكابوس: التعوّذ بالله من شرّها، والنفث عن اليسار ثلاثاً، وتغيير جهة النوم، وعدم التحدّث بها. فالعلاج نبويٌّ نفسيٌّ متكامل: قطعٌ للوسوسة + فعلٌ بدني + كتمان يمنع تضخيمها — وهو إعجازٌ في معالجة القلق قبل أن تعرفه علوم النفس الحديثة.",
+    feedback: "إذا رأيت ما تكره فاستعذ بالله منه ولا تُحدّث به أحداً، فلن يضرّك بإذن الله."
+  },
+  {
+    id: 13, unit: "آداب الرؤى والأحلام", lesson: "آداب الإسلام في الرؤى والأحلام", page: "ص 38",
+    outcome: "يستنتج آداب الرؤى",
+    scenario: "أراد شابٌّ أن يتزوّج من فتاةٍ، لكنّه تردّد لأنه رأى رؤيا غامضة، وفكّر أن يبني قراره المصيري كلّه على تفسير تلك الرؤيا. ناقشتَه في الضابط الصحيح.",
+    verse: "تأمّل الموقف وحدّد الضابط الشرعي الصحيح",
+    question: "ما الضابط الصحيح في التعامل مع الرؤى؟",
+    options: [
+      "الاعتماد عليها في اتخاذ القرارات المصيرية",
+      "اعتبارها مصدراً للتشريع وتغيير الأحكام",
+      "عدم الجزم بتحقّقها وعدم بناء أحكامٍ أو قراراتٍ عليها",
+      "نشرها وتفسيرها عند العرّافين"
+    ],
+    correct: 2,
+    distractors: {
+      0: "بناء القرارات المصيرية على الرؤى خطأ منهجي؛ فالرؤى ظنّية والقرارات تحتاج استشارةً وأخذاً بالأسباب.",
+      1: "الرؤى ليست مصدراً للتشريع باتفاق العلماء؛ فمصادر الأحكام هي الوحي (القرآن والسنّة) لا المنامات.",
+      3: "اللجوء للعرّافين شركٌ ومحرّم، فهم يدّعون علم الغيب الذي اختصّ الله به."
+    },
+    explanation: "الرؤى مبشّراتٌ أو نُذُر، ولا يجوز جعلها دليلاً شرعياً أو أساساً لبناء القرارات القطعية.",
+    achiever: "حتى الرؤيا الصادقة لا يُبنى عليها حكمٌ ملزم؛ لأنّ النبوّة خُتمت، وما بقي إلا المبشّرات. والقاعدة الأصولية: (الأحكام تُبنى على اليقين أو غلبة الظنّ المنضبط لا على المنامات). فالرؤيا قد تُستأنس بها لكن القرار يبقى للعقل والاستخارة والمشورة.",
+    feedback: "العقل السليم يبني قراراته على التفكير والأخذ بالأسباب لا على الأوهام."
+  },
+  {
+    id: 14, unit: "آداب الرؤى والأحلام", lesson: "آداب الإسلام في الرؤى والأحلام", page: "ص 38",
+    outcome: "يحذّر من الممارسات الخطأ في تفسير الرؤى",
+    scenario: "علمتَ أنّ قريباً لك صار يتردّد كثيراً على (مفسّري الأحلام) في وسائل التواصل، ويدفع المال، ويبني حياته على كلامهم. أردتَ تحذيره من الممارسة الخطأ.",
+    verse: "حدّد الممارسة الخاطئة التي تُحذّر منها",
+    question: "ما الممارسة الخطأ التي ينبغي التحذير منها؟",
+    options: [
+      "كتمان الرؤيا السيئة",
+      "اللجوء إلى الدجّالين والاعتماد المبالغ فيه على تعبير الأحلام",
+      "حمد الله على الرؤيا الحسنة",
+      "التوكّل على الله وبدء اليوم بنشاط"
+    ],
+    correct: 1,
+    distractors: {
+      0: "كتمان الرؤيا السيئة سُنّةٌ نبوية صحيحة لا ممارسة خاطئة؛ فالنبي ﷺ أمر بألّا يُحدّث بها أحد.",
+      2: "حمد الله على الرؤيا الحسنة أدبٌ مشروع، فهو شكرٌ على النعمة لا خطأ.",
+      3: "التوكّل وبدء اليوم بنشاط سلوكٌ إيجابيٌّ محمود، وهو ضدّ التعلّق بالأوهام."
+    },
+    explanation: "المبالغة في تتبّع الأحلام واللجوء لمن يدّعون علم الغيب يوقع الإنسان في الشرك والقلق المرضي.",
+    achiever: "المشكلة ليست في الرؤيا بل في (الاعتماد المبالغ فيه): حين يتحوّل المرء من فاعلٍ يصنع حياته إلى منفعلٍ ينتظر تأويل منامه، تتعطّل إرادته. ومن يدّعون علم الغيب من المعبّرين الدجّالين يستغلّون هذا الضعف النفسي ويُورّثون القلق والتعلّق المرضي بدل الطمأنينة.",
+    feedback: "اجعل حياتك واقعاً تصنعه بالعمل، ولا تكن أسيراً لأوهام المنامات."
+  },
+  {
+    id: 15, unit: "النظام الاقتصادي في الإسلام", lesson: "النظام الاقتصادي في الإسلام", page: "ص 48",
+    outcome: "يقارن بين النظم الاقتصادية",
+    scenario: "في حصّة الاقتصاد، خلط طالبٌ بين مصطلح (النظام الرأسمالي) و(علم الاقتصاد)، فظنّهما شيئاً واحداً. أردتَ تصحيح الفرق المصطلحي بينهما.",
+    verse: "قارن بين المصطلحين تمييزاً للمفهوم",
+    question: "ما الفرق الصحيح بين النظام الرأسمالي وعلم الاقتصاد؟",
+    options: [
+      "الرأسمالي يقوم على الملكية العامة، وعلم الاقتصاد يدرس الأخلاق",
+      "الرأسمالي يعتمد على الملكية الخاصة وحرية السوق، وعلم الاقتصاد يدرس الموارد والإنتاج",
+      "الرأسمالي يُلغي التملّك، وعلم الاقتصاد يشجّع الاحتكار",
+      "لا فرق بينهما"
+    ],
+    correct: 1,
+    distractors: {
+      0: "الملكية العامة أساس النظام (الاشتراكي) لا الرأسمالي؛ كما أنّ علم الاقتصاد علمٌ وصفيٌّ لا يدرس الأخلاق أساساً.",
+      2: "الرأسمالية تقوم على التملّك الخاص لا إلغائه، وعلم الاقتصاد علمٌ محايد لا يشجّع الاحتكار.",
+      3: "الخلط بينهما هو الخطأ نفسه موضع التصحيح؛ فأحدهما (مذهبٌ فكري) والآخر (علمٌ محايد)."
+    },
+    explanation: "علم الاقتصاد علمٌ محايدٌ يدرس إدارة الموارد والإنتاج، بينما النظام الرأسمالي مذهبٌ فكريٌّ له قواعده القائمة على الملكية الخاصة وحرية السوق.",
+    achiever: "الفرق جوهري: (العلم) يصف الواقع ويحلّله (كيف تتحرّك الأسواق؟)، أما (النظام/المذهب) فيوجّه ويقرّر ماذا (ينبغي) أن يكون (لمن تكون الملكية؟). فعلم الاقتصاد كالمشرط يستخدمه الطبيب والقاتل، والقيمة في اليد التي تمسكه — أي في المذهب الذي يوجّهه. ومن هنا تأتي خصوصية (الاقتصاد الإسلامي) كنظامٍ قِيَمي.",
+    feedback: "فهم الفروق الدقيقة بين النظم يحميك من الانخداع بالشعارات البرّاقة."
+  },
+  {
+    id: 16, unit: "النظام الاقتصادي في الإسلام", lesson: "النظام الاقتصادي في الإسلام", page: "ص 48",
+    outcome: "يوضّح أسس النظام الاقتصادي في الإسلام",
+    scenario: "تاجرٌ يُسامح زبائنه في القرش الزائد، ويُمهل المعسر، ولا يبخس الناس. سُئل عن مرجعيّته فاستشهد بحديث النبي ﷺ. أردتَ استنتاج الأساس الاعتقادي للاقتصاد الإسلامي من فعله.",
+    verse: "«رَحِمَ اللهُ عَبْدًا سَمْحًا إِذَا بَاعَ، سَمْحًا إِذَا اشْتَرَى، سَمْحًا إِذَا اقْتَضَى» — رواه ابن ماجه",
+    question: "ما الأساس الاعتقادي الذي يكشفه هذا السلوك؟",
+    options: [
+      "السعي للربح الفاحش بأيّ وسيلة",
+      "احتكار السلع لرفع أسعارها",
+      "ربط المعاملات المالية بالقيم الإيمانية كالسماحة والرحمة واليسر",
+      "الغشّ والتدليس في البيع"
+    ],
+    correct: 2,
+    distractors: {
+      0: "الربح الفاحش بأيّ وسيلة نقيض السماحة في الحديث، وهو جشعٌ يأباه الأساس الأخلاقي للاقتصاد الإسلامي.",
+      1: "الاحتكار محرّمٌ ومذموم، وهو ضدّ روح اليسر والرحمة التي يدعو لها الحديث.",
+      3: "الغشّ والتدليس كبيرةٌ نهى عنها النبي ﷺ (مَن غشّ فليس منّا)، فلا يكون أساساً للاقتصاد الإسلامي."
+    },
+    explanation: "الاقتصاد الإسلامي اقتصادٌ أخلاقيٌّ يرتكز على السماحة والرحمة واليسر، ولا ينفصل عن الإيمان والقيم.",
+    achiever: "دقّق في تكرار (سمحاً) ثلاثاً: في البيع، والشراء، والاقتضاء (المطالبة بالدَّين). الإسلام لم يكتفِ بتحريم الحرام، بل وضع (أخلاقيات الإحسان) فوق حدّ العدل: فالعدل ألّا تظلم، والإحسان أن تتسامح. وهذا يكشف أنّ الأساس الاعتقادي للاقتصاد الإسلامي هو ربط الدنيا بالآخرة (رحم الله) — فالدافع رحمة الله لا مجرّد الربح.",
+    feedback: "التاجر الصدوق السمح مبارَكٌ في ماله، محشورٌ مع الأبرار يوم القيامة."
+  },
+  {
+    id: 17, unit: "النظام الاقتصادي في الإسلام", lesson: "النظام الاقتصادي في الإسلام", page: "ص 48",
+    outcome: "يوضّح أسس النظام الاقتصادي في الإسلام",
+    scenario: "احتكر بعض التجّار سلعةً أساسية في زمن أزمة، فارتفع سعرها بشدّة وتضرّر الناس. تدخّل وليّ الأمر بتحديد سعرٍ عادل. طُلب منك تمثيلٌ لحكمٍ شرعيٍّ يتغيّر بتغيّر الأحوال.",
+    verse: "اضرب مثالاً لحكمٍ يتغيّر باجتهاد العلماء وفق المصلحة",
+    question: "أيّ هذه الأمثلة يمثّل حكماً يتغيّر بتغيّر الأحوال؟",
+    options: [
+      "وجوب الصلوات الخمس",
+      "تحريم شرب الخمر",
+      "تسعير السلع عند احتكار التجّار لها لحماية المجتمع",
+      "أداء فريضة الحجّ"
+    ],
+    correct: 2,
+    distractors: {
+      0: "وجوب الصلوات الخمس من الثوابت القطعية التي لا تتغيّر بزمانٍ ولا مكان.",
+      1: "تحريم الخمر حكمٌ قطعيٌّ ثابتٌ بالنصّ، لا يخضع للاجتهاد ولا للمصلحة المتغيّرة.",
+      3: "الحجّ ركنٌ ثابتٌ من أركان الإسلام، لا يتبدّل أصل وجوبه بتغيّر الأحوال."
+    },
+    explanation: "الأصل حرية التجارة وعدم التسعير، لكن إذا احتكر التجّار وأضرّوا بالناس جاز لوليّ الأمر التسعير حمايةً للمصلحة العامة.",
+    achiever: "هنا تظهر قاعدة (الأحكام الثابتة) مقابل (الأحكام المتغيّرة): العبادات والقطعيات ثوابت لا تتبدّل، أما المعاملات المبنية على المصالح فتدور مع عللها وجوداً وعدماً. والتسعير مثالٌ ذهبي: الأصل تحريمه (لأنه تدخّلٌ في السوق)، لكنه يُباح بل يجب عند الاحتكار — تطبيقاً لقاعدة (المصلحة العامة مقدّمة على الخاصة).",
+    feedback: "مرونة الشريعة الإسلامية تتجلّى في حماية مصالح الناس في كلّ زمانٍ ومكان."
+  },
+  {
+    id: 18, unit: "النظام الاقتصادي في الإسلام", lesson: "النظام الاقتصادي في الإسلام", page: "ص 48",
+    outcome: "يستنتج أهداف النظام الاقتصادي في الإسلام",
+    scenario: "أعدّت إحدى المؤسّسات تقريراً بعنوان: (إسهام أحكام الشريعة في تحقيق الكفاية المعيشية عبر الزكاة والصدقة والوقف). طُلب منك تحليل العبارة واستخراج الضابط الشرعي للاستغلال الأمثل للموارد.",
+    verse: "حلّل العبارة واستخرج الضابط الشرعي",
+    question: "ما الضابط الشرعي للاستغلال الأمثل للموارد الذي تكشفه العبارة؟",
+    options: [
+      "تكديس الثروات في أيدي الأغنياء فقط",
+      "التكافل الاجتماعي والتوزيع العادل للثروة ومنع الفقر",
+      "الاعتماد التام على الصدقات وترك العمل",
+      "احتكار الدولة لجميع الموارد"
+    ],
+    correct: 1,
+    distractors: {
+      0: "تكديس الثروات هو الداء الذي جاءت الزكاة لعلاجه ﴿كَيْ لَا يَكُونَ دُولَةً بَيْنَ الْأَغْنِيَاءِ﴾؛ فهو نقيض المقصد.",
+      2: "الإسلام يحثّ على العمل والكسب ويذمّ التواكل؛ فالصدقة للعاجز لا للقادر الكسول.",
+      3: "احتكار الدولة لكلّ الموارد نهجٌ اشتراكيٌّ يُلغي الملكية الخاصة التي أقرّها الإسلام."
+    },
+    explanation: "الزكاة والوقف والصدقة أدواتٌ شرعية فعّالة تضمن دوران المال وتكفي المحتاجين وتحقّق التوازن والعدل في توزيع الثروة.",
+    achiever: "النظام المالي الإسلامي يحقّق (الكفاية) لا (الكفاف): فالزكاة فرضٌ يُعيد توزيع الثروة سنوياً، والوقف يبني استثماراً دائماً للخير، والصدقة تسدّ الطوارئ. فهذه (منظومة حماية اجتماعية) متكاملة سبقت أنظمة الضمان الحديثة، هدفها (دوران المال) ﴿كَيْ لَا يَكُونَ دُولَةً﴾ لا مجرّد إغاثةٍ آنية.",
+    feedback: "مالُك الذي تنفقه في الخير هو ثروتك الحقيقية الباقية لك في الآخرة."
+  },
+  {
+    id: 19, unit: "الوحدة السادسة: بيوت طاهرة", lesson: "بيوت طاهرة مجتمع نقي", page: "ص 60",
+    outcome: "يفسر مفردات الآيات الكريمة",
+    scenario: "ائتمن جارٌ صديقَه على مفاتيح بيته أثناء سفره. تساءل الصديق: هل يجوز أن آكل من طعام البيت؟ فبحث عن العبارة القرآنية التي تعني (ما كان تحت تصرّفكم أصالةً أو وكالة).",
+    verse: "﴿... أَوْ مَا مَلَكْتُم مَّفَاتِحَهُ ...﴾ — النور: 61",
+    question: "أيّ العبارات القرآنية تعني (ما كان تحت تصرّفكم أصالةً أو وكالة)؟",
+    options: [
+      "﴿وَلَا عَلَى أَنفُسِكُمْ﴾",
+      "﴿أَوْ مَا مَلَكْتُم مَّفَاتِحَهُ﴾",
+      "﴿أَوْ صَدِيقِكُمْ﴾",
+      "﴿بُيُوتِ أُمَّهَاتِكُمْ﴾"
+    ],
+    correct: 1,
+    distractors: {
+      0: "(ولا على أنفسكم) تعني الأكل من بيت النفس أو بيوت الأبناء، لا ما تحت التصرّف بالوكالة.",
+      2: "(أو صديقكم) تخصّ بيت الصديق المؤتمِن، وهي حالةٌ مستقلّة عن معنى التصرّف بالوكالة على المفاتيح.",
+      3: "(بيوت أمّهاتكم) من بيوت الأقارب المذكورة، لا من معنى ملك المفاتيح والتصرّف."
+    },
+    explanation: "ملك المفاتيح كنايةٌ عن الإذن بالتصرّف وحفظ المكان، مما يبيح الأكل منه بالمعروف لمن وُكِّل عليه.",
+    achiever: "(ما ملكتم مفاتحه) أبلغ من (ما تملكون): فهي تشمل الوكيل والخازن والقيّم على المال حتى لو لم يكن مالكاً. وهذا يكشف فقهاً دقيقاً في (الولاية على المال): الإذن العرفي المقترن بالأمانة يُبيح الانتفاع المعقول — وهو أصلٌ في فقه المعاملات الحديثة كالوكالة والوصاية وإدارة الأموال.",
+    feedback: "الأمانة تقتضي المحافظة على أموال الآخرين مع الانتفاع المباح الذي رفع الشرع فيه الحرج."
+  },
+  {
+    id: 20, unit: "الوحدة السادسة: بيوت طاهرة", lesson: "بيوت طاهرة مجتمع نقي", page: "ص 60",
+    outcome: "يستنتج بعض أحكام الآيات الكريمة",
+    scenario: "في عزومةٍ عائلية، تحرّج أحدهم: هل يجب أن نأكل جميعاً معاً، أم يجوز أن يأكل كلٌّ على حدة حسب ظرفه؟ فاستُشهد بقوله تعالى الذي يرفع الحرج.",
+    verse: "﴿لَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَأْكُلُوا جَمِيعًا أَوْ أَشْتَاتًا﴾ — النور: 61",
+    question: "ما الحكم الشرعي الذي تقرّره هذه الآية؟",
+    options: [
+      "تحريم الأكل الانفرادي",
+      "وجوب الأكل مع الجماعة حصراً",
+      "إباحة تناول الطعام مجتمعين أو متفرّقين لرفع الحرج",
+      "كراهة الأكل مع الأسرة"
+    ],
+    correct: 2,
+    distractors: {
+      0: "الآية تنفي الجُناح عن الأكل (أشتاتاً) أي متفرّقين، فكيف تُحرّمه؟ هذا عكس النصّ.",
+      1: "لو وجب الأكل جماعةً حصراً لما أباحت الآية (أشتاتاً)؛ فالآية رفعت الحرج عن الحالتين معاً.",
+      3: "الأكل مع الأسرة مستحبٌّ مبارَك، ولا كراهة فيه إطلاقاً؛ بل فيه برَكةٌ ومودّة."
+    },
+    explanation: "الجُناح هو الإثم، ونفيُه يعني الإباحة التامّة والجواز، مراعاةً لظروف الناس وعاداتهم المباحة.",
+    achiever: "نزلت الآية لرفع حرجٍ وقع فيه قومٌ ظنّوا الأكل منفردين عيباً أو إثماً. وهنا قاعدة عظيمة: (الأصل في العادات والمعاملات الإباحة ما لم يرد نصٌّ بالمنع). فالشريعة لا تتدخّل في التفاصيل المباحة لتضيّق على الناس، بل توسّع وتيسّر — وهذا من سماحة الإسلام في تنظيم الحياة اليومية.",
+    feedback: "يُسر الشريعة يظهر في أدقّ تفاصيل الحياة اليومية، فالحمد لله على نعمة الإسلام."
+  },
+  {
+    id: 21, unit: "الوحدة السادسة: بيوت طاهرة", lesson: "بيوت طاهرة مجتمع نقي", page: "ص 60",
+    outcome: "يبيّن أثر الالتزام بأحكام الشريعة في حفظ المجتمع",
+    scenario: "في درس التاريخ، تساءل طالبٌ: لماذا كانت بعض القبائل قبل الإسلام تتحرّج من مؤاكلة الأعمى والأعرج والمريض وتعزلهم؟ فربط المعلّم الإجابة بقوله تعالى الذي أبطل هذه العادة.",
+    verse: "﴿لَّيْسَ عَلَى الْأَعْمَىٰ حَرَجٌ وَلَا عَلَى الْأَعْرَجِ حَرَجٌ وَلَا عَلَى الْمَرِيضِ حَرَجٌ﴾ — النور: 61",
+    question: "بمَ تُعلّل مقاطعة بعض القبائل لذوي الاحتياجات قبل الإسلام؟",
+    options: [
+      "خوفهم من الأمراض المعدية فقط",
+      "اعتقادهم الخاطئ بنجاستهم وتحرّجهم من مؤاكلتهم ومخالطتهم",
+      "رغبتهم في توفير الطعام للأصحّاء",
+      "عدم وجود أماكن مخصّصة لهم"
+    ],
+    correct: 1,
+    distractors: {
+      0: "حصر السبب في الخوف من العدوى تبسيطٌ مخلّ؛ فالعزل كان متعلّقاً بالأعمى والأعرج وهما غير معديَين، فالعلّة اعتقاديةٌ خاطئة لا طبّية فقط.",
+      2: "توفير الطعام للأصحّاء تعليلٌ ماديٌّ لا يفسّر العزل الاجتماعي والنفسي عن المؤاكلة أصلاً.",
+      3: "غياب الأماكن المخصّصة مشكلةٌ تنظيمية حديثة، ولا علاقة لها بعادة العزل الجاهلية القائمة على اعتقاد."
+    },
+    explanation: "كان منشأ المقاطعة اعتقاداً خاطئاً بنجاسة ذوي الأعذار وتحرّجاً من مؤاكلتهم، فجاء الإسلام ليهدم هذا التمييز ويأمر بدمجهم.",
+    achiever: "الآية ثورةٌ اجتماعية: رفعت (الحرج النفسي) عن الطرفين — عن ذوي الهمم أن يأكلوا مع الناس، وعن الأصحّاء أن يؤاكلوهم. فالإسلام لم يكتفِ بإقرار حقوقهم، بل عالج (الوصمة الاجتماعية) من جذورها الاعتقادية. وهذا يسبق مفاهيم (الدمج المجتمعي) الحديثة لذوي الإعاقة بقرون.",
+    feedback: "تقدير ذوي الهمم ومشاركتهم الحياة حقٌّ شرعيٌّ وواجبٌ إنسانيٌّ حثّ عليه الإسلام."
+  },
+  {
+    id: 22, unit: "الأدب مع الرسول ﷺ", lesson: "الأدب مع الرسول ﷺ", page: "ص 70",
+    outcome: "يفسر مفردات الآيات الكريمة",
+    scenario: "في ختام تلاوة سورة النور، توقّف الطلاب عند الآية الأخيرة التي تجمع ملك الله للكون وعلمه بالسرائر ومحاسبته للعباد، وطُلب تفسيرها.",
+    verse: "﴿أَلَا إِنَّ لِلَّهِ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ قَدْ يَعْلَمُ مَا أَنتُمْ عَلَيْهِ وَيَوْمَ يُرْجَعُونَ إِلَيْهِ فَيُنَبِّئُهُم بِمَا عَمِلُوا﴾ — النور: 64",
+    question: "ما التفسير الصحيح لهذه الآية الخاتمة؟",
+    options: [
+      "دلالةٌ على خلق السماوات فقط",
+      "إحاطة علم الله وملكه بكلّ شيء ومحاسبته للعباد على أعمالهم يوم القيامة",
+      "بيان عدد الكواكب والنجوم",
+      "الإخبار بقُرب يوم القيامة تحديداً"
+    ],
+    correct: 1,
+    distractors: {
+      0: "الآية تجمع (السماوات والأرض) معاً وتتعدّى ذلك إلى العلم والحساب؛ فحصرها في خلق السماء قصورٌ في الفهم.",
+      2: "ليست الآية في بيان فلكيٍّ عددي، بل في تقرير الملك والعلم والجزاء.",
+      3: "الآية لا تحدّد موعد القيامة، بل تؤكّد وقوع الحساب فيها؛ فموعدها من الغيب المطلق."
+    },
+    explanation: "تختم الآية السورة بتأكيد ملكية الله للكون، وعلمه المحيط بالسرائر، وإخباره بأنه سيحاسب الجميع على أعمالهم يوم القيامة.",
+    achiever: "تأمّل البناء البلاغي للخاتمة: (المُلك) ← (العلم) ← (الرجوع والحساب). هذا تسلسلٌ منطقيٌّ مُحكم: مَن يملك كلّ شيء ويعلم كلّ شيء، يحقّ له أن يحاسب على كلّ شيء. فالآية تزرع (المراقبة الذاتية) عبر الجمع بين سعة الملك ودقّة العلم — وهي خاتمةٌ تُحوّل التلاوة إلى التزامٍ سلوكي.",
+    feedback: "استشعار المراقبة الإلهية دافعٌ قويٌّ لاستقامة السلوك وإتقان العمل."
+  },
+  {
+    id: 23, unit: "الأدب مع الرسول ﷺ", lesson: "الأدب مع الرسول ﷺ", page: "ص 70",
+    outcome: "يستنتج آداب التعامل مع الرسول ﷺ بوصفه حاكماً",
+    scenario: "في اجتماعٍ عامٍّ مهمّ يقوده النبي ﷺ، احتاج بعض الصحابة للانصراف لأمورٍ ضرورية ملحّة، فاستأذنوا. نزلت آيةٌ تُبيّن أنّ النبي يستغفر لمن يأذن له. أردتَ تحديد نوع الاستئذان المقصود.",
+    verse: "﴿فَإِذَا اسْتَأْذَنُوكَ لِبَعْضِ شَأْنِهِمْ فَأْذَن لِّمَن شِئْتَ مِنْهُمْ وَاسْتَغْفِرْ لَهُمُ اللَّهَ﴾ — النور: 62",
+    question: "ما مثال الاستئذان الذي يستغفر الرسول ﷺ لصاحبه؟",
+    options: [
+      "الاستئذان للهروب من ساحة المعركة",
+      "الاستئذان للذهاب إلى التجارة بغرض الترفيه",
+      "الاستئذان للأعذار الضرورية والشؤون الخاصة الملحّة المهمّة",
+      "الاستئذان للتهرّب من المهامّ المجتمعية"
+    ],
+    correct: 2,
+    distractors: {
+      0: "الهروب من المعركة فرارٌ من الزحف وكبيرةٌ من الكبائر، لا عذرٌ يُستغفر لصاحبه.",
+      1: "الترفيه ليس عذراً ضرورياً يُترك لأجله الأمر الجامع؛ والآية في الشؤون الملحّة لا الكمالية.",
+      3: "التهرّب من المسؤولية صفةُ المنافقين المذمومين في السورة، لا المؤمنين المستأذنين بعذر."
+    },
+    explanation: "المؤمن لا يترك الأمر الجامع إلا لعذرٍ قاهرٍ وشأنٍ ضروريٍّ مهمّ، ولذلك أُمر النبي ﷺ بالاستغفار لهم تطييباً لخواطرهم.",
+    achiever: "لاحظ الفرق بين هؤلاء والمنافقين في الآية نفسها: المؤمن (يستأذن) فيُبجَّل ويُستغفَر له، والمنافق (يتسلّل لِواذاً) فيُتوعّد. الاستئذان هنا أدبٌ مع وليّ الأمر يجمع بين الانضباط (لا ينصرف بلا إذن) والصدق (عذرٌ حقيقي). فالأدب مع القيادة جزءٌ من نظام المجتمع المسلم لا مجاملة.",
+    feedback: "الانضباط مع القيادة وتقديم المصلحة العامة سمتان أساسيتان للمواطن الصالح."
+  },
+  {
+    id: 24, unit: "الاتباع والتقليد", lesson: "الاتباع والتقليد", page: "ص 78",
+    outcome: "يبيّن معنى الاتباع والتقليد",
+    scenario: "سألت سيّدةٌ لا تملك علماً شرعياً عن حكم مسألةٍ في الميراث، فرجعت إلى عالمٍ مجتهدٍ موثوقٍ وأخذت بفتواه. أردتَ تعريف نوع التقليد الذي مارسته.",
+    verse: "حدّد تعريف التقليد الجائز",
+    question: "ما تعريف التقليد الجائز الذي يمثّله هذا الموقف؟",
+    options: [
+      "اتّباع قول مَن ليس بحجّةٍ شرعية بلا دليل",
+      "اتّباع قول عالمٍ مجتهدٍ موثوقٍ لمن لا يملك القدرة على الاستنباط",
+      "التعصّب لرأي قبيلةٍ أو طائفة",
+      "تقليد سلوكيات الغرب الوافدة"
+    ],
+    correct: 1,
+    distractors: {
+      0: "اتّباع مَن ليس بحجّة بلا دليلٍ هو (التقليد المذموم) لا الجائز؛ فالشرط أن يكون المُقلَّد عالماً مجتهداً موثوقاً.",
+      2: "التعصّب للقبيلة أو الطائفة عصبيةٌ جاهلية، وليس تقليداً شرعياً جائزاً.",
+      3: "تقليد السلوكيات الوافدة مذمومٌ إن خالف الشرع، ولا علاقة له بالتقليد في الفتوى الشرعية."
+    },
+    explanation: "أباح الشرع للعامّيّ أن يسأل أهل الذكر ويقلّدهم في الفتوى لعدم امتلاكه أدوات الاجتهاد والاستنباط.",
+    achiever: "التقليد الجائز قائمٌ على آية ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾. والضابط: أن يكون (المُقلِّد) عاجزاً عن الاجتهاد، و(المُقلَّد) أهلاً للاجتهاد ثقةً. فهو ليس تعطيلاً للعقل، بل (توزيعٌ للتخصّص) — كما يقلّد المريضُ الطبيبَ. والفرق بينه وبين المذموم: الجائز يقوم على الثقة بأهل العلم، والمذموم على العصبية واتّباع الهوى.",
+    feedback: "الرجوع لأهل الاختصاص في كلّ فنٍّ وعلمٍ عينُ العقل ودليل الوعي."
+  },
+  {
+    id: 25, unit: "الاتباع والتقليد", lesson: "الاتباع والتقليد", page: "ص 78",
+    outcome: "يحدّد مخاطر التقليد",
+    scenario: "تعصّب فريقٌ لرأيٍ معيّنٍ ورفضوا كلّ دليلٍ يخالفه، فأُلغيت عقولهم وانقسم مجتمعهم. أردتَ بيان خطر هذا النوع من التقليد الأعمى.",
+    verse: "بيّن خطر التقليد المذموم",
+    question: "ما خطر التقليد الأعمى الذي يكشفه هذا الموقف؟",
+    options: [
+      "توحيد الكلمة والصفّ",
+      "إرساء دعائم التفكير النقدي",
+      "التعصّب الأعمى وإلغاء العقل وتفريق وحدة المجتمع",
+      "حفظ الهوية الدينية"
+    ],
+    correct: 2,
+    distractors: {
+      0: "توحيد الكلمة أثرٌ إيجابيٌّ مرغوب، وهو نقيض التفرقة التي يُورثها التعصّب؛ فلا يكون خطراً.",
+      1: "التفكير النقدي ثمرةٌ محمودة، والتقليد الأعمى يقتله لا يُرسيه؛ فعدّه خطراً مغالطة.",
+      3: "حفظ الهوية الدينية مقصدٌ شرعيٌّ نبيل، لا يُحقّقه التعصّب الأعمى بل العلم والوعي."
+    },
+    explanation: "التقليد المذموم يقتل الإبداع، ويُعطّل العقل، ويُورث العداوة والفُرقة بين أبناء الأمّة الواحدة.",
+    achiever: "ذمّ القرآن التقليد الأعمى في مواضع كثيرة ﴿إِنَّا وَجَدْنَا آبَاءَنَا عَلَىٰ أُمَّةٍ﴾ — فجعله حجّة المكذّبين عبر التاريخ. الخطر مزدوج: (داخلي) بتعطيل العقل الذي كرّمه الله، و(خارجي) بتفريق الصفّ عبر التعصّب. فالفرق جوهري: المُتَّبِع يسأل (ما الدليل؟)، والمُقلِّد الأعمى يسأل (مَن قال؟).",
+    feedback: "عقلُك هبةٌ ربّانية، فلا تؤجّره لغيرك بل زِنه بميزان الشرع والحكمة."
+  },
+  {
+    id: 26, unit: "الاتباع والتقليد", lesson: "الاتباع والتقليد", page: "ص 78",
+    outcome: "يوضّح نوعَي التقليد في الأحكام",
+    scenario: "واجه شابٌّ مسألةً جديدة في معاملاته المالية الرقمية ولم يعرف حكمها. أمامه عدّة خيارات للتصرّف، فأردتَ تحديد التصرّف الجائز شرعاً.",
+    verse: "حدّد التصرّف الجائز شرعاً",
+    question: "ما التصرّف الجائز شرعاً عند الجهل بالحكم؟",
+    options: [
+      "اتّباع فتوى شاذّة توافق الهوى",
+      "سؤال الجهات الرسمية المتخصّصة في الإفتاء عند الجهل بالحكم",
+      "التعصّب المطلق لمذهبٍ ورفض ما سواه وإن صحّ دليله",
+      "استنباط الأحكام الشرعية دون علمٍ مسبق"
+    ],
+    correct: 1,
+    distractors: {
+      0: "تتبّع الفتاوى الشاذّة الموافقة للهوى بابُ تلاعبٍ بالدين؛ فالعبرة بالدليل الصحيح لا بما يوافق الرغبة.",
+      2: "التعصّب المطلق ورفض الدليل الصحيح من التقليد المذموم، لا التصرّف الجائز.",
+      3: "استنباط الأحكام دون علمٍ تقوّلٌ على الله بغير علمٍ، وهو من أعظم المحرّمات."
+    },
+    explanation: "تلقّي الفتوى من جهاتها الرسمية الموثوقة هو التطبيق السليم للتقليد الجائز الذي يحفظ الدين ويُجنّب الفوضى.",
+    achiever: "في زمن (الإفتاء الرقمي) العشوائي، تبرز أهمية (المرجعية المؤسّسية): الرجوع للجهات الرسمية المتخصّصة يمنع (تسوّق الفتاوى) — أي البحث عمّن يفتي بما تهوى النفس. فالضابط ليس فقط (اسأل عالماً) بل (اسأل جهةً موثوقة منضبطة)، حمايةً للدين من التلاعب ولاستقرار المجتمع من الفتاوى الفردية الشاذّة.",
+    feedback: "الحفاظ على استقرار المجتمع يبدأ بالرجوع لأولي الأمر وأهل الاختصاص."
+  },
+  {
+    id: 27, unit: "الشيخ زايد رحمه الله", lesson: "الشيخ زايد بن سلطان", page: "ص 88",
+    outcome: "يحدّد مكانة الاتحاد في فكر الشيخ زايد",
+    scenario: "في حصّة الدراسات الوطنية، عُرض موقفٌ للشيخ زايد رحمه الله يدعو فيه أبناء الإمارات للوحدة، فطُلب تحديد ما يدلّ على أهمية الاتحاد في فكره.",
+    verse: "تأمّل فكر القائد المؤسّس",
+    question: "أيّ ممّا يلي يدلّ على أهمية الاتحاد في فكر الشيخ زايد؟",
+    options: [
+      "اعتباره خياراً مؤقّتاً لحلّ الأزمات",
+      "اعتباره سبيلاً للقوّة والاستقرار وبناء دولةٍ عصرية متماسكة وقوية",
+      "التركيز على التنمية الفردية لكلّ إمارةٍ بمعزلٍ عن الأخرى",
+      "التنافس السلبي بين أبناء الوطن الواحد"
+    ],
+    correct: 1,
+    distractors: {
+      0: "اعتبار الاتحاد خياراً مؤقّتاً يناقض رؤية زايد الذي رآه مشروعاً مصيرياً دائماً لا حلاً طارئاً.",
+      2: "التنمية المعزولة لكلّ إمارةٍ تُضعف الكيان، وهي ضدّ فلسفة الاتحاد التي قامت على التكامل.",
+      3: "التنافس السلبي يُفرّق الصفّ، وهو نقيض الوحدة التي دعا إليها القائد المؤسّس."
+    },
+    explanation: "أدرك الشيخ زايد رحمه الله أنّ الاتحاد هو الحصن المنيع الذي تنهض به الأمم وتحقّق القوة والاستقرار والرخاء.",
+    achiever: "تتجلّى عبقرية زايد في تحويل (التعدّد) إلى (قوّة) لا إلى (تفرّق): فبدل أن تتنافس الإمارات، جعل تنوّعها مصدر ثراءٍ في كيانٍ واحد. مقولته الخالدة (الاتحاد قوّة ومنعة) تختصر فلسفته في أنّ الوحدة ليست تنازلاً عن الخصوصية بل تعظيمٌ للجميع — وهي رؤيةٌ استراتيجية سبقت كثيراً من تجارب التكامل الإقليمي.",
+    feedback: "اتحادنا سرّ قوّتنا وإرث آبائنا، فلنحافظ عليه بعلمنا وإخلاصنا."
+  },
+  {
+    id: 28, unit: "الشيخ زايد رحمه الله", lesson: "الشيخ زايد بن سلطان", page: "ص 88",
+    outcome: "يحدّد جهود الشيخ زايد في خدمة الإسلام والمسلمين",
+    scenario: "أعدّ طالبٌ بحثاً عن البصمات الإنسانية للشيخ زايد رحمه الله حول العالم، وأراد مثالاً واضحاً يبيّن حرصه على خدمة الإسلام والمسلمين.",
+    verse: "اذكر مثالاً على خدمته للإسلام والمسلمين",
+    question: "أيّ مثالٍ يبيّن حرص الشيخ زايد على خدمة الإسلام والمسلمين؟",
+    options: [
+      "الاهتمام بالصناعة فقط",
+      "بناء المساجد الكبرى وطباعة المصاحف وتقديم المساعدات الإغاثية عالمياً",
+      "الانعزال عن القضايا العالمية",
+      "التركيز على التجارة الداخلية حصراً"
+    ],
+    correct: 1,
+    distractors: {
+      0: "حصر اهتمامه بالصناعة فقط تجاهلٌ لجوانبه الإنسانية والدينية الواسعة التي عمّت العالم.",
+      2: "الانعزال عن القضايا العالمية نقيض سيرته؛ فقد كان حاضراً في نصرة المسلمين والمستضعفين عالمياً.",
+      3: "التركيز على التجارة الداخلية حصراً يُغفل مبادراته الإغاثية والخيرية الدولية الكبرى."
+    },
+    explanation: "تجسّدت رؤيته الإيمانية في أعمالٍ خيرية عمّت أرجاء الأرض: من بناء المساجد الكبرى وطباعة المصاحف إلى المساعدات الإغاثية الإنسانية عالمياً.",
+    achiever: "ميّز رؤية زايد أنها جمعت بين (المسجد) و(الإغاثة): فلم يقتصر على البُعد التعبّدي ببناء المساجد، بل وصله بالبُعد الإنساني بإغاثة المنكوبين بصرف النظر عن دينهم. وهذا يجسّد فهماً ناضجاً لرسالة الإسلام: عبادةٌ خالصة + خدمةٌ للإنسانية جمعاء — فصارت الإمارات نموذجاً في (الدبلوماسية الإنسانية).",
+    feedback: "البصمات الإنسانية الخالدة أعظم إرثٍ يتركه القائد لشعبه وأمّته."
+  },
+  {
+    id: 29, unit: "الإسلام واقتصاد المعرفة", lesson: "الإسلام واقتصاد المعرفة", page: "ص 98",
+    outcome: "يوضّح مقوّمات اقتصاد المعرفة",
+    scenario: "أرادت دولةٌ التحوّل من الاعتماد على النفط إلى مصدرٍ مستدامٍ للثروة، فاستثمرت في الجامعات ومراكز البحث والتقنية. طُلب منك توضيح المقوّم الأساس لاقتصاد المعرفة الذي بنت عليه نهضتها.",
+    verse: "وضّح المقوّم الأساس لاقتصاد المعرفة",
+    question: "ما المقوّم الأساس لاقتصاد المعرفة؟",
+    options: [
+      "الاعتماد على الموارد الطبيعية الناضبة فقط",
+      "الاعتماد الكامل على العمالة اليدوية غير الماهرة",
+      "الاعتماد على الابتكار وتكنولوجيا المعلومات والبحث العلمي المتقدّم",
+      "التركيز على الصناعات التقليدية البسيطة"
+    ],
+    correct: 2,
+    distractors: {
+      0: "الموارد الناضبة هي ما يسعى اقتصاد المعرفة للتحرّر من الاعتماد عليها؛ فهي نقيض الاستدامة المنشودة.",
+      1: "العمالة اليدوية غير الماهرة سمةٌ للاقتصادات التقليدية، بينما اقتصاد المعرفة يقوم على العقل والمهارة العالية.",
+      3: "الصناعات التقليدية البسيطة لا تمثّل جوهر اقتصاد المعرفة القائم على التقنية والابتكار."
+    },
+    explanation: "يعتمد اقتصاد المعرفة أساساً على العقل البشري وإبداعاته التقنية والبحث العلمي لإنتاج ثروةٍ مستدامة لا تنضب.",
+    achiever: "الفرق الجوهري: الاقتصاد التقليدي يعتمد على (موردٍ ناضب) ينقص بالاستهلاك (كالنفط)، أما اقتصاد المعرفة فيعتمد على (موردٍ متجدّد) يزيد بالاستخدام (العقل والمعرفة). فالمعرفة كلّما شاركتها زادت، وهنا تتّفق رؤية الإسلام (الذي رفع قيمة العلم) مع متطلّبات المستقبل — فالعلم استثمارٌ لا ينضب.",
+    feedback: "استثمارك في تطوير مهاراتك التقنية يجعلك رقماً فاعلاً في مستقبل اقتصاد وطنك."
+  },
+  {
+    id: 30, unit: "الإسلام واقتصاد المعرفة", lesson: "الإسلام واقتصاد المعرفة", page: "ص 98",
+    outcome: "يحدّد ضوابط اقتصاد المعرفة",
+    scenario: "أطلق مبرمجٌ تطبيقاً ناجحاً، فعرض عليه أحدهم نسخ برمجيات شركةٍ منافسة وبيعها، ونشر شائعاتٍ لإسقاطها. رفض المبرمج ذلك متمسّكاً بالضابط الأخلاقي لاقتصاد المعرفة في الإسلام.",
+    verse: "حدّد الضابط الأخلاقي لاقتصاد المعرفة",
+    question: "ما الضابط الشرعي الصحيح لاقتصاد المعرفة؟",
+    options: [
+      "قرصنة البرمجيات واستغلالها تجارياً",
+      "نشر الشائعات المالية للتأثير على الأسواق",
+      "حماية الخصوصية واحترام حقوق الملكية الفكرية وعدم التعدّي عليها",
+      "انتهاك أسرار الشركات المنافسة"
+    ],
+    correct: 2,
+    distractors: {
+      0: "قرصنة البرمجيات سرقةٌ لجهد الآخرين وأكلٌ لأموالهم بالباطل، وهي محرّمةٌ شرعاً لا ضابطاً.",
+      1: "نشر الشائعات المالية كذبٌ وتدليسٌ وإفسادٌ للأسواق، نهى عنه الإسلام صراحةً.",
+      3: "انتهاك أسرار المنافسين خيانةٌ وتجسّسٌ محرّم ﴿وَلَا تَجَسَّسُوا﴾، فهو نقيض الضابط الأخلاقي."
+    },
+    explanation: "يضبط الإسلام اقتصاد المعرفة بقواعد أخلاقية صارمة تمنع الغشّ، وتحفظ الخصوصية، وتصون حقوق المبتكرين والملكية الفكرية.",
+    achiever: "الملكية الفكرية في الفقه المعاصر (مالٌ معتبر) يحرم الاعتداء عليه، لأنها ثمرة جهدٍ وعقلٍ، وأكلها بغير حقٍّ داخلٌ في ﴿لَا تَأْكُلُوا أَمْوَالَكُم بَيْنَكُم بِالْبَاطِلِ﴾. وهنا يظهر تكامل (القيم الإيمانية) مع (الاقتصاد الرقمي): فالأمانة الرقمية ليست قانوناً فقط بل عبادةٌ تعكس صدق الإيمان في الفضاء الافتراضي.",
+    feedback: "الأمانة الرقمية واجبٌ دينيٌّ يعكس أصالة أخلاقك في الفضاء الافتراضي."
+  }
+];
+
+// ===== State =====
+const LETTERS = ['أ','ب','ج','د'];
+let current = 0;
+const answers = {}; // id -> {chosen, correct(bool)}
+const TOTAL_POINTS = QUESTIONS.reduce((s,q)=> s + (q.id>=18 && q.id<=23 ? 4 : 3), 0);
+
+// ===== Build sidebar nav grouped by unit =====
+function buildNav(){
+  const nav = document.getElementById('navList');
+  document.getElementById('scoreMax').textContent = TOTAL_POINTS;
+  let html = ''; let lastUnit = null;
+  QUESTIONS.forEach((q,i)=>{
+    if(q.unit !== lastUnit){
+      if(lastUnit!==null) html += '</div>';
+      html += `<div class="nav-unit"><div class="nav-unit-title">${q.unit}</div>`;
+      lastUnit = q.unit;
+    }
+    html += `<div class="nav-item" id="nav-${i}" onclick="goTo(${i})">
+      <span class="nav-num">${q.id}</span>
+      <span class="nav-label">${q.lesson}</span>
+      <span class="nav-status" id="navstat-${i}"></span>
+    </div>`;
+  });
+  html += '</div>';
+  nav.innerHTML = html;
+}
+
+// ===== Render a question =====
+function render(){
+  const q = QUESTIONS[current];
+  const ans = answers[q.id];
+  const pts = q.id>=18 && q.id<=23 ? 4 : 3;
+
+  // topbar
+  document.getElementById('topbar').innerHTML = `
+    <span class="qnum">السؤال ${q.id}</span>
+    <span class="tag unit">${q.unit}</span>
+    <span class="tag lesson">${q.lesson} · ${q.page}</span>
+    <span class="tag outcome">🎯 ${q.outcome}</span>
+    <span class="tag outcome">⭐ ${pts} درجات</span>`;
+
+  const isPlain = q.verse.length < 70 && !q.verse.includes('﴿') && !q.verse.includes('«');
+  const verseClass = (q.verse.includes('﴿')||q.verse.includes('«')) ? 'verse' : 'verse plain';
+
+  // options
+  let optsHtml = '';
+  q.options.forEach((opt,idx)=>{
+    let cls = 'option';
+    if(ans){
+      cls += ' locked';
+      if(idx === q.correct) cls += ' correct';
+      else if(idx === ans.chosen) cls += ' chosen-wrong';
+      else cls += ' dim';
+    }
+    optsHtml += `<div class="${cls}" onclick="${ans?'':`choose(${idx})`}">
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span class="opt-text">${opt}</span>
+    </div>`;
+  });
+
+  // feedback
+  let fbHtml = '';
+  if(ans){
+    if(!ans.correct && q.distractors[ans.chosen]){
+      fbHtml += `<div class="fbox distractor">
+        <h3><span class="ic">🔍</span> لماذا بدا اختيارك منطقياً… ولكنّه غير دقيق؟</h3>
+        <p>${q.distractors[ans.chosen]}</p></div>`;
+    }
+    fbHtml += `<div class="fbox explain">
+        <h3><span class="ic">💡</span> الشرح والتحليل</h3>
+        <p>${q.explanation}</p></div>`;
+    fbHtml += `<div class="fbox achiever">
+        <h3><span class="ic">👑</span> ركن المتفوّق · تعمّقٌ يصنع الفارق</h3>
+        <p>${q.achiever}</p></div>`;
+    fbHtml += `<div class="fbox spirit">
+        <h3><span class="ic">🌿</span> التغذية الراجعة</h3>
+        <p>${q.feedback}</p></div>`;
+  }
+
+  document.getElementById('content').innerHTML = `
+    <div class="fade" key="${q.id}">
+      <div class="scenario">
+        <span class="kicker"><i>📌</i> موقفٌ حياتيٌّ للتحليل</span>
+        <p>${q.scenario}</p>
+        <div class="${verseClass}">${q.verse}</div>
+      </div>
+      <div class="question"><span class="qmark">؟</span><span>${q.question}</span></div>
+      <div class="options">${optsHtml}</div>
+      <div class="feedback ${ans?'show':''}">${fbHtml}</div>
+      <div class="navbtns">
+        <button class="btn btn-prev" onclick="prev()" ${current===0?'disabled':''}>السابق ←</button>
+        <button class="btn btn-next" onclick="next()" id="nextBtn">
+          ${current===QUESTIONS.length-1 ? 'عرض النتيجة 🏁' : '→ التالي'}
+        </button>
+      </div>
+    </div>`;
+
+  // sync nav active
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('nav-'+current)?.classList.add('active');
+  document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== Choose an answer =====
+function choose(idx){
+  const q = QUESTIONS[current];
+  if(answers[q.id]) return;
+  answers[q.id] = { chosen: idx, correct: idx === q.correct };
+  updateNavStatus();
+  updateProgress();
+  render();
+}
+
+function updateNavStatus(){
+  QUESTIONS.forEach((q,i)=>{
+    const item = document.getElementById('nav-'+i);
+    const stat = document.getElementById('navstat-'+i);
+    item.classList.remove('done','wrong');
+    if(answers[q.id]){
+      if(answers[q.id].correct){ item.classList.add('done'); stat.textContent='✓'; }
+      else { item.classList.add('wrong'); stat.textContent='✗'; }
+    } else stat.textContent='';
+  });
+}
+
+function updateProgress(){
+  const done = Object.keys(answers).length;
+  const pts = QUESTIONS.reduce((s,q)=>{
+    const a = answers[q.id];
+    if(a && a.correct) return s + (q.id>=18 && q.id<=23 ? 4 : 3);
+    return s;
+  },0);
+  document.getElementById('ringNum').textContent = done;
+  document.getElementById('scorePts').textContent = pts;
+  const offset = 264 - (264 * done/QUESTIONS.length);
+  document.getElementById('ringFg').style.strokeDashoffset = offset;
+}
+
+// ===== Navigation =====
+function goTo(i){ current=i; render(); if(window.innerWidth<=900) toggleSidebar(true); }
+function prev(){ if(current>0){current--;render();} }
+function next(){
+  if(current < QUESTIONS.length-1){ current++; render(); }
+  else showComplete();
+}
+
+// ===== Completion screen =====
+function showComplete(){
+  const correctCount = Object.values(answers).filter(a=>a.correct).length;
+  const wrongCount = Object.values(answers).filter(a=>!a.correct).length;
+  const answered = Object.keys(answers).length;
+  const pts = QUESTIONS.reduce((s,q)=>{
+    const a=answers[q.id]; return a&&a.correct ? s+(q.id>=18&&q.id<=23?4:3) : s; },0);
+  const pct = Math.round(pts/TOTAL_POINTS*100);
+  let msg, medal;
+  if(pct>=90){msg='أداءٌ استثنائيٌّ يليق بطالب متفوّق! فكرُك العميق صنع الفارق.';medal='🏆';}
+  else if(pct>=75){msg='أداءٌ متميّز! أنت تمتلك مهارات تحليلٍ قوية، واصل التألّق.';medal='🥇';}
+  else if(pct>=50){msg='أداءٌ جيد وأساسٌ متين. راجع (ركن المتفوّق) في الأسئلة لترتقي أكثر.';medal='🥈';}
+  else {msg='بدايةٌ على الطريق! عُد لتحليل المشتّتات و(ركن المتفوّق)، فالفهم العميق يبني التفوّق.';medal='🌱';}
+
+  document.getElementById('quizView').innerHTML = `
+    <div class="complete">
+      <div class="medal">${medal}</div>
+      <h2>اكتملت رحلة الفكر</h2>
+      <div class="big-score">${pts}<small> / ${TOTAL_POINTS} درجة</small></div>
+      <p>${msg}</p>
+      <div class="stats">
+        <div class="stat pct"><b>${pct}%</b><span>النسبة المئوية</span></div>
+        <div class="stat ok"><b>${correctCount}</b><span>إجابة صحيحة</span></div>
+        <div class="stat no"><b>${wrongCount}</b><span>إجابة خاطئة</span></div>
+        <div class="stat"><b>${answered}/30</b><span>أسئلة محلولة</span></div>
+      </div>
+      <button class="btn btn-next" onclick="restart()">🔄 إعادة الرحلة من جديد</button>
+      <div class="signoff">«وَقُل رَّبِّ زِدْنِي عِلْمًا» — إعداد: غازي جنيد</div>
+    </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restart(){
+  for(const k in answers) delete answers[k];
+  current=0;
+  document.getElementById('quizView').innerHTML =
+    '<div class="topbar" id="topbar"></div><div class="content" id="content"></div>';
+  updateNavStatus(); updateProgress(); render();
+}
+
+function toggleSidebar(forceClose){
+  const sb=document.getElementById('sidebar'), ov=document.getElementById('overlay');
+  if(forceClose){sb.classList.remove('open');ov.classList.remove('show');return;}
+  sb.classList.toggle('open'); ov.classList.toggle('show');
+}
+
+// ===== Init =====
+buildNav();
+updateProgress();
+render();
+</script>
+</body>
+</html>
